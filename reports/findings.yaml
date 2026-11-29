@@ -1,62 +1,53 @@
-# MP291 findings --- fill in every value, keep every key.
-# The marking tool reads this file. Write null only where the comment says so.
-# Use the exact column names and group values from your data files.
-
-group_id: "G104"          # your group id, e.g. "G042"
-problem_id: "MP291"
-
+group_id: G104
+problem_id: MP291
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
     present: true
-    column: "days_from_tracking_page"           # the column that must not be used as a feature
+    column: days_from_tracking_page
   unit_mixup:
     present: false
-    column: null           # the column recorded in a different unit
-    group_value: null      # the value of destination whose rows are affected
-    factor: null           # wrong value = right value x factor
+    column: null
+    group_value: null
+    factor: null
   sentinel_value:
     present: true
-    column: "transfers"
-    value: -999            # the special number typed instead of a blank
-    count: 33            # how many rows have it
+    column: transfers
+    value: -999
+    count: 33
   duplicate_rows:
     present: true
-    count: 30            # number of EXTRA copies (rows you would delete)
+    count: 30
   stuck_sensor:
     present: false
     column: null
-    start_date: null       # first date with the stuck value, YYYY-MM-DD
-    end_date: null         # last date with the stuck value, YYYY-MM-DD
+    start_date: null
+    end_date: null
   target_typos:
     present: true
-    count: 12            # rows whose target was typed 10 times too big
+    count: 12
   spelling_variants:
     present: true
-    column: "service"
-    true_levels: 3      # how many real categories there are after cleaning
-
+    column: service
+    true_levels: 3
 tracking:
-  experiment_name: "mp291_parcel_delivery"
-  best_run_id: "ecaa2f7be42a42e5b4ab7f9b5a2fb62c"        # the MLflow run id of your v1 model
-  registered_model_name: "mp291_delivery_predictor"
+  experiment_name: mp291_parcel_delivery
+  best_run_id: ecaa2f7be42a42e5b4ab7f9b5a2fb62c
+  registered_model_name: mp291_delivery_predictor
   champion_version: 1
-
 monitoring:
-  psi:                     # cleaned train.csv vs later.csv, 10 bins
-    distance_km: null
-    weight_kg: null
-    hub_backlog: null
-    pin_code_tier: null
-    declared_value_rs: null
-    transfers: null
-  most_drifted_feature: null
-  mae_by_group:            # v1 on later.csv, per value of destination
-    'Metro': null
-    'Tier-2': null
-    'Rural': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+  psi:
+    distance_km: 0.073984
+    weight_kg: 0.032781
+    hub_backlog: 0.023947
+    pin_code_tier: 0.000865
+    declared_value_rs: 4.318753
+    transfers: 0.023959
+  most_drifted_feature: declared_value_rs
+  mae_by_group:
+    Metro: 1.0264
+    Tier-2: 0.5522
+    Rural: 0.5379
+  worst_served_group: Metro
+  mae_v1_on_check: 0.7562
+  mae_v2_on_check: 0.6592
+  decision: keep
