@@ -1,3 +1,4 @@
+# Kubernetes Deployment manifest for MP291 parcel delivery service
 apiVersion: apps/v1
 kind: Deployment
 metadata:

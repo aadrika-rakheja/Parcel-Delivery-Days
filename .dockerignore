@@ -1,4 +1,6 @@
+# Docker build ignore patterns
 .git
+# Docker build ignore patterns
 .gitignore
 .dvc
 .dvcignore

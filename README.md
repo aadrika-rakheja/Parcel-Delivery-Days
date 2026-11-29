@@ -21,7 +21,7 @@
 
 ## 📦 Project Stages Overview
 
-This repository covers **Stage 1**, **Stage 2**, and **Stage 3** of the MLOps pipeline:
+This repository covers all four stages (**Stage 1** through **Stage 4**) of the MLOps pipeline:
 
 - **Stage 1 (Wed 18 Nov - Fri 20 Nov)**:
   - GitHub repository initialization and structure
@@ -44,6 +44,14 @@ This repository covers **Stage 1**, **Stage 2**, and **Stage 3** of the MLOps pi
   - Automated CI workflow on GitHub Actions (`.github/workflows/ci.yml`) running pytest
   - Kubernetes manifests (`k8s/deployment.yaml`, `k8s/service.yaml`) with 3 replicas and health probes
   - API endpoint unit tests using `TestClient` (`tests/test_api.py`)
+
+- **Stage 4 (Fri 27 Nov - Sun 29 Nov)**:
+  - Population Stability Index (PSI) drift monitoring across all numeric columns
+  - Segmented MAE evaluation across destination groups (`Metro`, `Tier-2`, `Rural`)
+  - Retraining model v2 on combined train + 70% `later.csv`
+  - Model evaluation & promotion decision according to client rule
+  - Final holdout prediction generation on `holdout_features.csv` (`predictions/holdout_predictions.csv`)
+  - Finalized `reports/findings.yaml`
 
 ---
 
